@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14263a">
+  <meta name="description" content="Учебный калькулятор расчёта профильной стальной трубы и металлической рамы.">
+  <title>MetallCalculator — расчёт металла</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{--bg:#0b1420;--panel:#14263a;--panel2:#1b3046;--line:#29435c;--text:#edf5fb;--muted:#a9bfd1;--accent:#55c2ef;--green:#69d5a4;--danger:#ff9b9b}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(145deg,#0b1420,#10263a);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    .wrap{max-width:980px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+    .logo{width:48px;height:48px;border-radius:14px;background:#1c88b8;display:grid;place-items:center;font-size:25px;font-weight:800}
+    .brand{font-weight:800;letter-spacing:.08em}.sub{color:var(--muted);font-size:12px;letter-spacing:.12em}
+    .hero{background:linear-gradient(120deg,#18334b,#14263a);border:1px solid var(--line);border-radius:24px;padding:26px;margin-bottom:18px}
+    h1{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:8px 0 12px}.hero p{color:var(--muted);max-width:650px;margin:0}
+    .tag{display:inline-block;color:#9be2ff;background:#123d56;border:1px solid #23617e;border-radius:999px;padding:4px 10px;font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:rgba(20,38,58,.96);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+    h2{font-size:18px;margin:0 0 16px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}input{width:100%;border:1px solid #36536c;background:#0d1b29;color:var(--text);border-radius:11px;padding:12px;font:inherit;outline:none}
+    input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #55c2ef22}
+    .unit{font-size:11px;color:#829caf;margin-top:4px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    button{border:0;border-radius:12px;padding:11px 16px;font:600 14px inherit;cursor:pointer;background:var(--accent);color:#082033}
+    button.secondary{background:#243e55;color:var(--text);border:1px solid #3b5a74}button:disabled{opacity:.5;cursor:not-allowed}
+    .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .metric{background:#0d1b29;border:1px solid #263f56;border-radius:14px;padding:15px}.metric small{display:block;color:var(--muted);margin-bottom:5px}
+    .metric strong{font-size:clamp(21px,4vw,29px);letter-spacing:-.03em}.metric .green{color:var(--green)}
+    .rows{display:grid;gap:9px;margin-top:14px}.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #263f56;padding:8px 0}.row span{color:var(--muted)}
+    .note{font-size:12px;color:var(--muted);margin:14px 0 0}.error{color:var(--danger);min-height:22px;font-size:13px}
+    .formula{background:#0d1b29;border-radius:12px;padding:12px;color:#c5d9e8;font-family:ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere}
+    footer{color:#8198aa;text-align:center;font-size:12px;margin-top:22px}
+    @media(max-width:620px){.grid,.fields{grid-template-columns:1fr}.wrap{padding:14px 12px 32px}.hero{padding:20px}.card{padding:16px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="logo">M</div><div><div class="brand">METALLCALCULATOR</div><div class="sub">SMART ENGINEERING TOOLS</div></div>
+    <div style="margin-left:auto"><button id="installBtn" class="secondary" hidden>Установить</button></div>
+  </header>
+  <section class="hero">
+    <span class="tag">УЧЕБНЫЙ ПРОТОТИП · 1.0</span>
+    <h1>Точные расчёты.<br>Меньше ошибок.</h1>
+    <p>Калькулятор для предварительной оценки длины, объёма, массы и стоимости профильной стальной трубы при создании простой прямоугольной рамы.</p>
+  </section>
+  <div class="grid">
+    <section class="card">
+      <h2>01 / Параметры конструкции</h2>
+      <div class="fields">
+        <div><label for="length">Длина рамы</label><input id="length" type="number" min="1" step="1" value="1000"><div class="unit">мм</div></div>
+        <div><label for="width">Ширина рамы</label><input id="width" type="number" min="1" step="1" value="600"><div class="unit">мм</div></div>
+        <div><label for="height">Высота ножек</label><input id="height" type="number" min="1" step="1" value="700"><div class="unit">мм</div></div>
+        <div><label for="side">Сторона профиля</label><input id="side" type="number" min="1" step="0.1" value="40"><div class="unit">мм</div></div>
+        <div><label for="wall">Толщина стенки</label><input id="wall" type="number" min="0.1" step="0.1" value="2"><div class="unit">мм</div></div>
+        <div><label for="price">Цена за 1 метр</label><input id="price" type="number" min="0" step="0.01" value="250"><div class="unit">₽ / м</div></div>
+      </div>
+      <div class="actions"><button id="resetBtn" class="secondary">Сбросить параметры</button></div>
+      <div id="error" class="error" role="status" aria-live="polite"></div>
+    </section>
+    <section class="card">
+      <h2>02 / Результаты расчёта</h2>
+      <div class="results">
+        <div class="metric"><small>Общая длина трубы</small><strong id="outLength">6,00 м</strong></div>
+        <div class="metric"><small>Теоретическая масса</small><strong id="outMass">14,32 кг</strong></div>
+        <div class="metric"><small>Объём металла</small><strong id="outVolume">0,001824 м³</strong></div>
+        <div class="metric"><small>Стоимость трубы</small><strong class="green" id="outCost">1 500,00 ₽</strong></div>
+      </div>
+      <div class="rows">
+        <div class="row"><span>Площадь сечения стенок</span><b id="outArea">304 мм²</b></div>
+        <div class="row"><span>Диагональ рамы</span><b id="outDiagonal">1 166,19 мм</b></div>
+        <div class="row"><span>Принятая плотность стали</span><b>7 850 кг/м³</b></div>
+      </div>
+      <p class="note">Стоимость рассчитывается только по введённой цене трубы. Не включены доставка, резка, сварочные материалы, покрытие и трудозатраты.</p>
+    </section>
+  </div>
+  <section class="card">
+    <h2>03 / Математическая основа</h2>
+    <div class="formula">L = 2a + 2b + 4h</div>
+    <p class="note">Общая длина четырёх сторон верхней рамы и четырёх ножек.</p>
+    <div class="formula" style="margin-top:10px">S = A² − (A − 2t)²</div>
+    <p class="note">Площадь металла в поперечном сечении квадратной трубы без учёта скруглений углов.</p>
+    <div class="formula" style="margin-top:10px">V = S × L; &nbsp; m = V × ρ; &nbsp; C = (L / 1000) × P</div>
+    <p class="note">Объём, теоретическая масса и стоимость материала. Размеры вводятся в миллиметрах, цена — в рублях за метр.</p>
+  </section>
+  <section class="card">
+    <h2>04 / Важное примечание</h2>
+    <p class="note" style="font-size:13px;margin:0">Это учебный калькулятор для предварительных математических оценок. Он не рассчитывает прочность, устойчивость, допустимую нагрузку, сварные соединения и безопасность конструкции. Для реального изготовления необходимы инженерная проверка и нормативные расчёты. Фактическая масса профиля может отличаться из-за допусков и скругления углов.</p>
+  </section>
+  <footer>METALLCALCULATOR · Учебный проект · Версия 1.0</footer>
+</main>
+<script>
+const ids=["length","width","height","side","wall","price"];
+const get=id=>Number(document.getElementById(id).value);
+const fmt=(n,d=2)=>n.toLocaleString("ru-RU",{minimumFractionDigits:d,maximumFractionDigits:d});
+function calculate(){
+  const [a,b,h,A,t,P]=ids.map(get);
+  const error=document.getElementById("error");
+  if(ids.some(id=>document.getElementById(id).value.trim()==="") || ![a,b,h,A,t,P].every(Number.isFinite) || a<=0||b<=0||h<=0||A<=0||t<=0||2*t>=A||P<0){
+    error.textContent="Проверьте значения: размеры должны быть положительными, 2 × толщина стенки должна быть меньше стороны профиля, цена не может быть отрицательной.";
+    return;
+  }
+  error.textContent="";
+  const L=2*a+2*b+4*h;
+  const S=A*A-Math.pow(A-2*t,2);
+  const V=(S*L)/1e9;
+  const mass=V*7850;
+  const cost=(L/1000)*P;
+  const diagonal=Math.sqrt(a*a+b*b);
+  document.getElementById("outLength").textContent=fmt(L/1000)+" м";
+  document.getElementById("outMass").textContent=fmt(mass)+" кг";
+  document.getElementById("outVolume").textContent=fmt(V,6)+" м³";
+  document.getElementById("outCost").textContent=fmt(cost)+" ₽";
+  document.getElementById("outArea").textContent=fmt(S,2)+" мм²";
+  document.getElementById("outDiagonal").textContent=fmt(diagonal)+" мм";
+}
+ids.forEach(id=>document.getElementById(id).addEventListener("input",calculate));
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  ["1000","600","700","40","2","250"].forEach((v,i)=>document.getElementById(ids[i]).value=v);
+  calculate();
+});
+calculate();
+let deferredPrompt;
+const installBtn=document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;installBtn.hidden=false;});
+installBtn.addEventListener("click",async()=>{
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; installBtn.hidden=true;
+});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>

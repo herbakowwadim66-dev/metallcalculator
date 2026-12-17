@@ -1,0 +1,14 @@
+{
+  "name": "MetallCalculator — расчёт металла",
+  "short_name": "МеталлКалькулятор",
+  "description": "Учебный калькулятор длины, объёма, массы и стоимости профильной трубы.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1420",
+  "theme_color": "#14263a",
+  "icons": [
+    {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
